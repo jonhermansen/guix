@@ -8917,6 +8917,16 @@ to virtual private networks (VPNs) via Fortinet SSLVPN.")
     (properties `((upstream-name . "NetworkManager-fortisslvpn")))))
 
 (define-public network-manager-l2tp
+  ;; /etc/ipsec.secrets has to exists
+  ;; see https://github.com/NixOS/nixpkgs/issues/64965
+  ;; $ sudo touch /etc/ipsec.secrets
+  ;; contents of /etc/ipspec.secrets:
+  ;; «include ipsec.d/ipsec.nm-l2tp.secrets»
+  ;; contents of /etc/ipspec.d:
+  ;; /etc/ipsec.d:
+  ;; drwxr-xr-x 1 root root  42 апр 27 23:07 .
+  ;; drwxr-xr-x 1 root root 874 апр 28 06:32 ..
+  ;; -rw-r--r-- 1 root root  25 апр 28 06:33 ipsec.nm-l2tp.secrets
   (package
     (name "network-manager-l2tp")
     (version "1.20.20")
