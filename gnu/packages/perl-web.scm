@@ -24,13 +24,19 @@
   #:use-module (gnu packages)
   #:use-module (guix packages)
   #:use-module (gnu packages autotools)
+  #:use-module (gnu packages base)
+  #:use-module (gnu packages compression)
+  #:use-module (gnu packages curl)
   #:use-module (gnu packages databases)
+  #:use-module (gnu packages dbm)
+  #:use-module (gnu packages gnupg)
   #:use-module (gnu packages libidn)
   #:use-module (gnu packages mail)
   #:use-module (gnu packages networking)
   #:use-module (gnu packages perl)
   #:use-module (gnu packages perl-check)
   #:use-module (gnu packages perl-compression)
+  #:use-module (gnu packages re2c)
   #:use-module (gnu packages tls)
   #:use-module (gnu packages web)
   #:use-module (gnu packages xml)
@@ -493,7 +499,7 @@ associated with individual signatures.")
 (define-public spamassassin
   (package
     (name "spamassassin")
-    (version "4.0.0")
+    (version "4.0.1")
     (source (origin
               (method url-fetch)
               (uri (string-append
@@ -501,18 +507,18 @@ associated with individual signatures.")
                     version ".tar.gz"))
               (sha256
                (base32
-                "0djgm04kvgq0iab4hhv66gxhl2bhyhj1lfpjcdsw7qq3s6krv5v5"))
+                 "1rfmsr0vbhh68m5p2r8jbrw91k65zzhh8vc1fsig21c4w4ib4ssw"))
               (modules '((guix build utils)))
               (snippet #~(delete-file "spamc/configure"))))
     (build-system perl-build-system)
     (arguments
-     (list #:phases #~(modify-phases %standard-phases
+     (list
+       #:phases #~(modify-phases %standard-phases
                         (add-before 'configure 'setup
                           (lambda _
-                            (delete-file "t/debug.t") ;hangs
-                            (delete-file "t/dnsbl_subtests.t") ;6 failures
-                            (delete-file "t/spamc_x_e.t") ;3 failures
                             (setenv "CONFIG_SHELL" (which "sh"))
+                            (substitute* "t/spamc_x_e.t" (("/bin/echo" all) (which "echo")))
+                            (substitute* "build/parse-rules-for-masses" (("date" all) (which "date")))
                             (with-directory-excursion "spamc"
                               (invoke "autoreconf" "-vif"))))
                         (add-after 'install 'fix-lib-path
@@ -537,35 +543,56 @@ associated with individual signatures.")
                                       "sa-update" "spamassassin")))))))))
     (native-inputs (list autoconf
                          automake
-                         perl-devel-cycle
-                         perl-net-dns
+                         ; TODO: tests want additional test-perl-critic which
+                         ; isn't packaged.
                          perl-critic
-                         perl-critic-policy-perlsecret
-                         perl-test-most
-                         perl-test-pod
-                         perl-text-diff))
-    (propagated-inputs (list perl-archive-zip
-                             perl-bsd-resource
-                             perl-dbd-sqlite
-                             perl-dbi
-                             perl-email-address-xs
-                             perl-encode-detect
-                             perl-geo-ip
-                             perl-html-parser
-                             perl-io-socket-inet6
-                             perl-io-socket-ssl
-                             perl-io-string
-                             perl-libwww
-                             perl-mail-dkim
-                             perl-mail-dmarc
-                             perl-mail-spf
-                             perl-net-cidr-lite
-                             perl-net-dns
-                             perl-net-ip
-                             perl-net-libidn
-                             perl-net-patricia
-                             perl-netaddr-ip
-                             perl-razor2-client-agent))
+                         perl-critic-policy-perlsecret  ; test req
+                         perl-data-dumper               ; t/basic_meta.t
+                         perl-devel-cycle               ; test recommend
+                         perl-test-pod                  ; t/podchecker.t reqs it
+                         perl-text-diff))               ; test recommend
+    (inputs
+      (list
+            coreutils  ; echo in t/spamx_x_e.t
+            curl       ; runtime req for `sa-update`
+            gnupg      ; runtime req for `sa-update`
+            openssl    ; required (tests fail if it's switched on)
+            re2c       ; FIXME: t/sa_compile.t insist it's too old!
+            zlib))     ; configure finds it, but may be unused
+    (propagated-inputs
+      (list perl-archive-zip          ; runtime recommends
+            perl-bsd-resource         ; build req
+            perl-dbd-sqlite           ; runtime recommends
+            perl-db-file              ; runtime recommends (not finding)
+            perl-dbi                  ; runtime recommends
+            perl-email-address-xs     ; runtime recommend
+            perl-encode-detect        ; runtime recommend
+            perl-geo-ip               ; runtime recommend
+            perl-html-parser          ; runtime req
+            perl-io-compress          ; runtime recommend
+            perl-io-socket-inet6      ; runtime recommend
+            perl-io-socket-ip         ; runtime recommend
+            perl-io-socket-ssl        ; runtime recommend
+            perl-io-string            ; runtime req
+            perl-io-zlib              ; runtime req
+            ;; Debian has perl-libwww+lwp-protocol-https or curl or w3m
+            perl-libwww               ; runtime recommends
+            perl-lwp-protocol-https   ; runtime recommend
+            perl-mail-dkim            ; runtime req
+            perl-mail-dmarc           ; runtime recommend
+            perl-mail-spf             ; FIXME: configure says not found
+            perl-mime-base64          ; runtime recommend
+            perl-net-cidr-lite        ; runtime recommend
+            perl-net-dns              ; runtime req
+            perl-net-libidn           ; runtime recommend
+            perl-pathtools            ; runtime req
+            perl-net-patricia         ; runtime recommend
+            perl-net-smtps            ; runtime recommend
+            perl-netaddr-ip           ; runtime req
+            perl-razor2-client-agent  ; runtime recommend
+            perl-sys-hostname-long    ; runtime req
+            perl-time-hires           ; runtime req
+            perl-time-local))         ; runtime req
     (home-page "https://metacpan.org/release/Mail-SpamAssassin")
     (synopsis
      "Extensible email filter used to identify spam")
