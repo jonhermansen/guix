@@ -81,6 +81,7 @@
   #:use-module (gnu packages python-build)
   #:use-module (gnu packages python-web)
   #:use-module (gnu packages python-xyz)
+  #:use-module (guix build-system copy)
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system meson)
   #:use-module (guix build-system pyproject)
@@ -2154,3 +2155,102 @@ the features of iPXE without the hassle of reflashing.")
                                   "-o" (string-append firmware
                                                       "/efi-" name ".rom")))))
                      '#$roms)))))))))))
+
+(define-public refind
+  (package
+    (name "refind")
+    (version "0.14.2")
+    (source (origin
+              (method url-fetch)
+              (uri (string-append "mirror://sourceforge/refind/" version
+                                  "/refind-src-" version ".tar.gz"))
+              (sha256
+               (base32
+                "1w682p0j59apjcy26xzzhv70fyd8nqjs47i8cz2qcsx71pl3rngp"))))
+    (build-system gnu-build-system)
+    (outputs '("out" "doc"))
+    (native-inputs
+     (list binutils))
+    (inputs
+     (list gnu-efi))
+    (arguments
+     (list #:tests? #f ; no tests
+           #:make-flags
+           #~(list ;; Make build reproducible.
+                   ;; Also disables secure boot anti-rollback protection.
+                   ;; Otherwise, "objcopy --add-section" would change the
+                   ;; timestamp inside the EFI file.
+                   "OMIT_SBAT=1"
+                   (string-append "AR=" #$(ar-for-target))
+                   (string-append "CC=" #$(cc-for-target))
+                   (string-append "LD=" #$(ld-for-target))
+                   (string-append "EFIINC=" (assoc-ref %build-inputs "gnu-efi")
+                                  "/include/efi")
+                   (string-append "GNUEFILIB=" (assoc-ref %build-inputs "gnu-efi")
+                                  "/lib")
+                   (string-append "EFILIB=" (assoc-ref %build-inputs "gnu-efi")
+                                  "/lib")
+                   (string-append "EFICRT0=" (assoc-ref %build-inputs "gnu-efi")
+                                  "/lib")
+                   (string-append "OBJCOPY=" (assoc-ref %build-inputs "binutils")
+                                  "/bin/objcopy"))
+           #:imported-modules
+           `((guix build copy-build-system)
+             ,@%default-gnu-imported-modules)
+           #:modules
+           `(((guix build copy-build-system)
+              #:prefix copy:)
+             (guix build gnu-build-system)
+             (guix build utils))
+           #:phases
+           #~(modify-phases %standard-phases
+               (delete 'configure)
+               (add-after 'build 'build-fs
+                 (lambda* (#:key inputs make-flags #:allow-other-keys)
+                   (apply invoke "make" "fs" make-flags)))
+               (replace 'install
+                 (lambda args
+                   (let* ((share (string-append "share/refind-" #$version))
+                          (share-refind (string-append share "/refind")))
+                     (for-each (lambda (name)
+                                 (copy-recursively name
+                                                   (string-append
+                                                    #$output
+                                                    "/"
+                                                    share-refind "/"
+                                                    name)))
+                               (find-files "." "^drivers_" #:directories? #t))
+                     (apply (assoc-ref copy:%standard-phases 'install)
+                      #:install-plan
+                      `(("." ,share
+                         #:include ,(find-files "refind" "refind.*\\.efi$"))
+                        ("." "sbin"
+                         #:include ("mkrlconf" "mvrefind"
+                                    "refind-sb-healthcheck"
+                                    "refind-mkdefault"))
+                        ("." ,share #:include ("refind-install"))
+                        ("." ,share-refind #:include ("refind.conf-sample"))
+                        ("banners" ,(string-append share "/banners"))
+                        ("fonts" ,(string-append share "/fonts"))
+                        ("icons" ,(string-append share-refind "/icons"))
+                        ("docs/man" "share/man/man8"
+                         #:include ("mkrlconf.8"
+                                    "refind-install.8"
+                                    "refind-sb-healthcheck.8"
+                                    "mvrefind.8"
+                                    "refind-mkdefault.8")))
+                      args))))
+               (add-after 'install 'install-doc
+                 (lambda* (#:key outputs #:allow-other-keys)
+                   (let* ((out-doc
+                           (string-append #$output:doc "/share/doc/refind-"
+                            #$version)))
+                     (copy-recursively "docs/refind"
+                      (string-append out-doc "/refind"))
+                     (copy-recursively "docs/Styles"
+                      (string-append out-doc "/Styles"))))))))
+    (synopsis "rEFInd boot manager")
+    (description "This package provides an boot manager that is an EFI
+program.")
+    (home-page "https://www.rodsbooks.com/refind/")
+    (license license:gpl3+)))
