@@ -10,6 +10,7 @@
 ;;; Copyright © 2020, 2023, 2024 Janneke Nieuwenhuizen <janneke@gnu.org>
 ;;; Copyright © 2021 Maxime Devos <maximedevos@telenet.be>
 ;;; Copyright © 2022 ( <paren@disroot.org>
+;;; Copyright © 2025 Florian Pelz <pelzflorian@pelzflorian.de>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -212,6 +213,32 @@ is on expressing the content semantically, avoiding physical markup commands.")
       (if (or (target-hurd64?) (%current-target-system))
           (list #:configure-flags ''("CFLAGS=-Wno-incompatible-pointer-types"))
           '())))))
+
+(define-public texinfo-tex
+  (package
+    (name "texinfo-tex")
+    (version (package-version texinfo-7))
+    (source (package-source texinfo-7))
+    (build-system gnu-build-system)
+    (arguments
+     (list
+      #:tests? #f ;we just install
+      #:phases
+      '(modify-phases %standard-phases
+         (delete 'build)
+         (replace 'install
+           (lambda* (#:key make-flags #:allow-other-keys)
+             (apply invoke `("make" ,@make-flags
+                             "install-tex")))))))
+    (home-page (package-home-page texinfo-7))
+    (synopsis "Texinfo documentation system")
+    (description
+     "Texinfo is the preferred format for documentation in the GNU project;
+the format may be used to produce online or printed output from a single
+source.  The Texinfo macros may be used to produce printable output using TeX;
+other programs in the distribution offer online interactive use (with
+hypertext linkages in some cases).")
+    (license gpl3+)))
 
 (define-public info-reader
   ;; The idea of this package is to have the standalone Info reader without

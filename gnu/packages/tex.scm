@@ -73378,22 +73378,31 @@ with both Plain and LaTeX.  An AWK converter from ASCII semigraphic tables to
 TAP notation is included.")
     (license license:public-domain)))
 
-(define-public texlive-texinfo
+;; FIXME: Remove this texinfo-tex; instead keep the one in (gnu packages texinfo).
+(define texinfo-tex
+  ;; (@@ (gnu packages texinfo) texinfo-tex))
   (package
-    (name "texlive-texinfo")
-    (version "2025.2")
+    (name "texinfo-tex")
+    (version "7.1.1")
     (source (origin
-              (method svn-multi-fetch)
-              (uri (svn-multi-reference
-                    (url (texlive-packages-repository version))
-                    (revision 74725)
-                    (locations (list "tex/texinfo/"))))
-              (file-name (git-file-name name version))
+              (method url-fetch)
+              (uri (string-append "mirror://gnu/texinfo/texinfo-"
+                                  version ".tar.xz"))
               (sha256
                (base32
-                "0fqwwj136np01mijiwxk51j0si62mf6hh54i06i6k439678bpca8"))))
-    (build-system texlive-build-system)
-    (home-page "https://ctan.org/pkg/texinfo")
+                "10kcdb3pf7yakniccvv0krchs2fh3vh1rvhvnqr98ll3cbj3gbii"))))
+    (build-system gnu-build-system)
+    (arguments
+     (list
+      #:tests? #f ;we just install
+      #:phases
+      '(modify-phases %standard-phases
+         (delete 'build)
+         (replace 'install
+           (lambda* (#:key make-flags #:allow-other-keys)
+             (apply invoke `("make" ,@make-flags
+                             "install-tex")))))))
+    (home-page "https://www.gnu.org/software/texinfo/")
     (synopsis "Texinfo documentation system")
     (description
      "Texinfo is the preferred format for documentation in the GNU project;
@@ -73402,6 +73411,9 @@ source.  The Texinfo macros may be used to produce printable output using TeX;
 other programs in the distribution offer online interactive use (with
 hypertext linkages in some cases).")
     (license license:gpl3+)))
+
+(define-public texlive-texinfo
+  (deprecated-package "texlive-texinfo" texinfo-tex))
 
 (define-public texlive-textcase
   (package
