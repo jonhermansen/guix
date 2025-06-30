@@ -1008,9 +1008,9 @@ writing in C99.")
     (arguments
      `(#:phases (modify-phases %standard-phases
                   (delete 'configure))
-                #:make-flags (list (string-append "CC=" ,(cc-for-target))
-                                   (string-append "prefix=" %output))
-                #:tests? #f))           ;no test suite
+       #:make-flags (list (string-append "CC=" ,(cc-for-target))
+                          (string-append "prefix=" %output))
+       #:tests? #f))                    ;no test suite
     (native-inputs
      (list perl))
     (home-page "https://dotat.at/prog/unifdef/")
