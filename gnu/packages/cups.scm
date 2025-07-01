@@ -270,12 +270,18 @@ filters for the PDF-centric printing workflow introduced by OpenPrinting.")
      (origin
        (method git-fetch)
        (uri (git-reference
-             (url "https://github.com/OpenPrinting/cups")
-             (commit (string-append "v" version))))
+              (url "https://github.com/OpenPrinting/cups")
+              (commit (string-append "v" version))))
        ;; Avoid NAME confusion: these are the complete CUPS sources.
        (file-name (git-file-name "cups" version))
        (sha256
-        (base32 "08wjd1flyaslhnwvxl39403qi3g675rk532ysiyk6cda4r8ks1g1"))))
+        (base32 "08wjd1flyaslhnwvxl39403qi3g675rk532ysiyk6cda4r8ks1g1"))
+       (modules '((guix build utils)))
+       (snippet '(begin
+                   ;; Don't enforce root ownership check. Filters and other
+                   ;; files might be owned by guix-daemon on rootless system.
+                   (substitute* "cups/file.c"
+                     (("if \\(fileinfo.st_uid") "if (0"))))))
     (build-system gnu-build-system)
     (arguments
      (list #:configure-flags
