@@ -317,7 +317,8 @@ menu to select one of the installed operating systems.")
     (supported-systems '("i686-linux" "x86_64-linux"
                          "i586-pc" "x86_64-pc"))))
 
-(define-public grub grub-pc)
+(define-public grub grub-pc
+  (deprecated-package "grub" grub-pc))
 
 (define-public grub-minimal
   (package
