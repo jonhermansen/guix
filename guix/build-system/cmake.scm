@@ -54,6 +54,27 @@
     ;; For avr, or1k-elf, xtensa-ath9k-elf
     (_ "Generic")))
 
+(define* (cmake-system-processor-for-target
+          #:optional (target (or (%current-target-system)
+                                 (%current-system))))
+  (match target
+    ((? target-x86-32?)      "x86")
+    ((? target-x86-64?)      "x86_64")
+    ((? target-arm32?)       "arm")
+    ((? target-aarch64?)     "aarch64")
+    ;; Less certain on what the value should be on
+    ;; these targets
+    ((? target-loongarch64?) "loongarch64")
+    ((? target-ppc64le?)     "ppc64le")
+    ((? target-ppc32?)       "ppc")
+    ((? target-riscv64?)     "riscv64")
+    ((? target-mips64el?)    "mips64el")
+    ((? target-avr?)         "avr")
+    ;; What to do here?
+    ;; we cannot throw an error unless xtensa is handled
+    ;; for ath9k-firmware
+    (_                       "unknown")))
+
 (define %cmake-build-system-modules
   ;; Build-side modules imported by default.
   `((guix build cmake-build-system)
