@@ -422,3 +422,42 @@ sampling profiler for games and other applications.")
               (delete "libxkbcommon" "wayland")
               (prepend glfw)))
     (synopsis "Frame profiler (X11 version)")))
+
+(define-public scalasca
+  (package
+    (name "scalasca")
+    (version "2.6.2")
+    (source (origin
+              (method url-fetch)
+              (uri (string-append
+                    "https://apps.fz-juelich.de/scalasca/releases/scalasca/2.6/dist/scalasca-"
+                    version ".tar.gz"))
+              (sha256
+               (base32
+                "18022bzdlzdgngcc5zlmsakvsk9dfg14kvg4ancqfhxy13cjzrqp"))))
+    (build-system gnu-build-system)
+    (inputs
+     (list openmpi
+           cubew
+           otf2
+           zlib
+           libiberty
+           which))
+    (propagated-inputs
+     (list scorep-openmpi
+           cubelib ; otherwise "ERROR: cube_dump is not available!"
+           cubegui))
+    (arguments
+     `(#:configure-flags
+       (list "--enable-shared" "--disable-static"
+             (string-append "--with-cubew="
+                            (assoc-ref %build-inputs "cubew"))
+             (string-append "--with-otf2="
+                            (assoc-ref %build-inputs "otf2"))
+             (string-append "--with-libz="
+                            (assoc-ref %build-inputs "zlib")))))
+    (home-page "https:scalasca.org")
+    (synopsis "")
+    (description
+     "")
+    (license #f)))
