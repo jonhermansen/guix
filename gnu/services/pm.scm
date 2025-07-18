@@ -44,7 +44,9 @@
             thermald-service-type
 
             powertop-configuration
-            powertop-service-type))
+            powertop-service-type
+
+            wakeup-service-type))
 
 ;;;
 ;;; power-profiles-daemon
@@ -579,3 +581,22 @@ prevent overheating.")))
    (default-value (powertop-configuration))
    (description "Tune power-related kernel parameters to reduce energy
  consumption.")))
+
+(define wakeup-service-type
+  (shepherd-service-type
+    'wakeup
+    (lambda (node)
+      (shepherd-service
+        (documentation "Disable wakeup by given sysfs node.")
+        (provision '(wakeup))
+        (start #~(lambda _
+                   (call-with-output-file
+                     #$(let ((split (string-index node #\:)))
+                         (string-append
+                           "/sys/bus/" (substring node 0 split) "/devices/"
+                           (substring node (1+ split)) "/power/wakeup"))
+                     (lambda (port) (display "disabled" port)))))
+        (one-shot? #t)))
+    (description
+     "Disable the ACPI wakeup trigger for the given sysfs node, see
+@file{/proc/acpi/wakeup}.")))
