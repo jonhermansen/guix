@@ -160,6 +160,16 @@ locally for later listening.")
 and track podcasts.")
     (license license:lgpl2.1+)))
 
+(define-public libmygpo-qt5
+  (package/inherit libmygpo-qt
+    (name "libmygpo-qt5")
+    (inputs
+     (modify-inputs (package-inputs libmygpo-qt)
+       (replace "qtbase" qtbase-5)))
+    (arguments
+     (substitute-keyword-arguments (package-arguments libmygpo-qt)
+       ((#:configure-flags _) #~'())))))
+
 (define-public python-mygpoclient
   (package
     (name "python-mygpoclient")
