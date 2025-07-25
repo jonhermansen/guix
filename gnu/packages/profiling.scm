@@ -449,13 +449,7 @@ sampling profiler for games and other applications.")
            cubegui))
     (arguments
      `(#:configure-flags
-       (list "--enable-shared" "--disable-static"
-             (string-append "--with-cubew="
-                            (assoc-ref %build-inputs "cubew"))
-             (string-append "--with-otf2="
-                            (assoc-ref %build-inputs "otf2"))
-             (string-append "--with-libz="
-                            (assoc-ref %build-inputs "zlib")))))
+       (list "--enable-shared" "--disable-static")))
     (home-page "https:scalasca.org")
     (synopsis "")
     (description
