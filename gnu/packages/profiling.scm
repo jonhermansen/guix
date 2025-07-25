@@ -442,14 +442,28 @@ sampling profiler for games and other applications.")
            otf2
            zlib
            libiberty
-           which))
-    (propagated-inputs
-     (list scorep-openmpi
+           which
+           scorep-openmpi
            cubelib ; otherwise "ERROR: cube_dump is not available!"
-           cubegui))
+           cubegui ; needed at runtime
+      ))
     (arguments
      `(#:configure-flags
-       (list "--enable-shared" "--disable-static")))
+       (list "--enable-shared" "--disable-static")
+       #:phases (modify-phases %standard-phases
+       (add-after 'install 'wrap-scripts
+         (lambda* (#:key outputs #:allow-other-keys)
+           (let* ((out (assoc-ref outputs "out"))
+                  (bin (string-append out "/bin")))
+               (with-directory-excursion
+                 (string-append (assoc-ref outputs "out") "/bin")
+                 (for-each
+                   (lambda (file)
+                     (wrap-program file
+                       `("PATH" ":" prefix
+                         ,(search-path-as-string->list
+                         (getenv "PATH")))))
+                   (find-files bin)))))))))
     (home-page "https:scalasca.org")
     (synopsis "")
     (description
