@@ -32,7 +32,7 @@
 ;;; along with GNU Guix.  If not, see <http://www.gnu.org/licenses/>.
 
 (define-module (gnu packages ibus)
-  #:use-module (guix licenses)
+  #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages)
   #:use-module (guix gexp)
   #:use-module (guix download)
@@ -235,7 +235,7 @@
 input method user interface.  It comes with multilingual input support.  It
 may also simplify input method development.")
     (home-page "https://github.com/ibus/ibus/wiki")
-    (license lgpl2.1+)
+    (license license:lgpl2.1+)
     (properties '((hidden? . #t)))))
 
 (define-public ibus
@@ -341,7 +341,7 @@ may also simplify input method development.")
      "This package includes a Chinese pinyin input method and a Chinese
 ZhuYin (Bopomofo) input method based on libpinyin for IBus.")
     (home-page "https://github.com/libpinyin/ibus-libpinyin")
-    (license gpl3+)))
+    (license license:gpl3+)))
 
 (define-public libpinyin
   (package
@@ -365,7 +365,7 @@ ZhuYin (Bopomofo) input method based on libpinyin for IBus.")
      "The libpinyin C++ library provides algorithms needed for sentence-based
 Chinese pinyin input methods.")
     (home-page "https://github.com/libpinyin/libpinyin")
-    (license gpl2+)))
+    (license license:gpl2+)))
 
 (define-public ibus-chewing
   (package
@@ -413,7 +413,7 @@ Chinese pinyin input methods.")
     (synopsis "Chewing engine for IBus")
     (description "IBus-Chewing is an IBus front-end of Chewing, an intelligent
 Chinese input method for Zhuyin (BoPoMoFo) users.")
-    (license gpl2)))
+    (license license:gpl2)))
 
 (define-public ibus-anthy
   (package
@@ -506,7 +506,7 @@ adds the Anthy Japanese language input method to IBus.  Because most graphical
 applications allow text input via IBus, installing this package will enable
 Japanese language input in most graphical applications.")
     (home-page "https://github.com/fujiwarat/ibus-anthy")
-    (license gpl2+)))
+    (license license:gpl2+)))
 
 (define-public ibus-skk
   (package
@@ -542,7 +542,7 @@ Japanese language input in most graphical applications.")
 on the IBus input method framework.  Note that SKK works quite differently from
 other Japanese input methods.")
     (home-page "https://github.com/ueno/ibus-skk")
-    (license gpl2+)))
+    (license license:gpl2+)))
 
 (define-public librime
   (package
@@ -577,7 +577,7 @@ various input schemas including glyph-based input methods, romanization-based
 input methods as well as those for Chinese dialects.  It has the ability to
 compose phrases and sentences intelligently and provide very accurate
 traditional Chinese output.")
-    (license bsd-3)))
+    (license license:bsd-3)))
 
 (define-public rime-data
   (package
@@ -860,7 +860,7 @@ Method Engine.")
               ;; rime-soutzoe
               ;; rime-stenotype
               ;; rime-wugniu
-              gpl3
+              license:gpl3
 
               ;; plum
               ;; rime-bopomofo
@@ -875,13 +875,13 @@ Method Engine.")
               ;; rime-stroke
               ;; rime-terra-pinyin
               ;; rime-wubi
-              lgpl3
+              license:lgpl3
 
               ;; rime-pinyin-simp
-              asl2.0
+              license:asl2.0
 
               ;; rime-cantonese
-              cc-by4.0))))
+              license:cc-by4.0))))
 
 (define-public ibus-rime
   (package
@@ -929,7 +929,7 @@ various input schemas including glyph-based input methods, romanization-based
 input methods as well as those for Chinese dialects.  It has the ability to
 compose phrases and sentences intelligently and provide very accurate
 traditional Chinese output.")
-    (license gpl3)))
+    (license license:gpl3)))
 
 (define-public libhangul
   (package
@@ -949,7 +949,7 @@ traditional Chinese output.")
     (description
      "This package provides a library to support hangul input method logic,
 hanja dictionary and small hangul character classification.")
-    (license lgpl2.1+)))
+    (license license:lgpl2.1+)))
 
 (define-public ibus-libhangul
   (package
@@ -994,7 +994,7 @@ hanja dictionary and small hangul character classification.")
     (synopsis "Hangul engine for IBus")
     (description
      "ibus-hangul is a Korean input method engine for IBus.")
-    (license gpl2+)))
+    (license license:gpl2+)))
 
 (define-public ibus-table
   (package
@@ -1038,7 +1038,7 @@ hanja dictionary and small hangul character classification.")
     (description
      "@code{ibus-table} is a framework for table based input methods using
 IBus.")
-    (license lgpl2.1+)))
+    (license license:lgpl2.1+)))
 
 (define-public ibus-table-others
   (package
@@ -1084,11 +1084,9 @@ IBus-Table on IBus framework:
 @item VNI
 @item Yawerty
 @end itemize")
-    ;; GPL-3.0-or-later: vni, ipa-x-sampa, telex
-    ;; WTFPL: mongol_bichig
-    ;; LGPL-2.1-or-later: others
-    (license (list lgpl2.1+ gpl3+ wtfpl2))))
-
+    (license (list license:gpl3+        ; vni, ipa-x-sampa, telex
+                   license:lgpl2.1+     ; others
+                   license:wtfpl2))))   ; mongol_bichig
 (define-public ibus-speech-to-text
   (package
     (name "ibus-speech-to-text")
@@ -1159,7 +1157,7 @@ IBus-Table on IBus framework:
 to dictate text in several languages in any application that supports IBus.
 One of the main advantages is that VOSK performs voice recognition locally
 and does not rely on an online service.")
-    (license gpl3+)))
+    (license license:gpl3+)))
 
 (define-public ibus-theme-tools
   (package
@@ -1186,4 +1184,4 @@ and does not rely on an online service.")
     (synopsis "Tool for IBus Themes")
     (description "IBus Theme Tools can extract IBus-specific settings from
 GTK themes to apply both within and without GNOME Shell.")
-    (license gpl3+)))
+    (license license:gpl3+)))
