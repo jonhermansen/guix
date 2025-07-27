@@ -21,7 +21,7 @@
 ;;; along with GNU Guix.  If not, see <http://www.gnu.org/licenses/>.
 
 (define-module (gnu packages fcitx)
-  #:use-module ((guix licenses) #:select (gpl2+ bsd-3))
+  #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix packages)
   #:use-module (guix download)
   #:use-module (guix gexp)
@@ -98,9 +98,9 @@
     (license
      (list
       ;; Plugin
-      bsd-3
+      license:bsd-3
       ;; Others
-      gpl2+))))
+      license:gpl2+))))
 
 (define-public presage
   (package
@@ -157,7 +157,7 @@ a combination of redundant information sources.  It computes probabilities for
 words which are most likely to be entered next by merging predictions generated
 by the different predictive algorithms.")
     (home-page "https://presage.sourceforge.io/")
-    (license gpl2+)))
+    (license license:gpl2+)))
 
 (define-public fcitx
   (package
@@ -217,7 +217,7 @@ by the different predictive algorithms.")
      "Fcitx is an input method framework with extension support.  It has
 Pinyin, Quwei and some table-based (Wubi, Cangjie, Erbi, etc.) input methods
 built-in.")
-    (license gpl2+)))
+    (license license:gpl2+)))
 
 (define-public fcitx-configtool
   (package
@@ -253,4 +253,4 @@ built-in.")
 Pinyin, Quwei and some table-based (Wubi, Cangjie, Erbi, etc.) input methods
 built-in.  This package provides GTK version of the graphic configuration
 tool of Fcitx.")
-   (license gpl2+)))
+   (license license:gpl2+)))
