@@ -19,7 +19,7 @@
 ;;; along with GNU Guix.  If not, see <http://www.gnu.org/licenses/>.
 
 (define-module (gnu packages moe)
-  #:use-module ((guix licenses) #:select (gpl2+))
+  #:use-module ((guix licenses) #:prefix license:)
   #:use-module (gnu packages ncurses)
   #:use-module (gnu packages compression)
   #:use-module (guix packages)
@@ -51,4 +51,4 @@ movements while combinations with the Control key are for commands
 that will modify the text.  Moe features multiple windows, unlimited
 undo/redo, unlimited line length, global search and replace, and
 more.")
-    (license gpl2+)))
+    (license license:gpl2+)))
