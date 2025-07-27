@@ -18,10 +18,10 @@
 ;;; along with GNU Guix.  If not, see <http://www.gnu.org/licenses/>.
 
 (define-module (gnu packages abduco)
+  #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix build-system gnu)
   #:use-module (guix utils)
   #:use-module (guix download)
-  #:use-module (guix licenses)
   #:use-module (guix packages))
 
 (define-public abduco
@@ -48,4 +48,4 @@
 be run independently from their controlling terminal.  That is, programs can
 be detached---run in the background---and then later reattached.")
    (home-page "https://www.brain-dump.org/projects/abduco/")
-   (license isc)))
+   (license license:isc)))
