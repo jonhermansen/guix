@@ -19,13 +19,13 @@
 ;;; along with GNU Guix.  If not, see <http://www.gnu.org/licenses/>.
 
 (define-module (gnu packages hyperledger)
+  #:use-module ((guix licenses) #:prefix license:)
   #:use-module (ice-9 match)
   #:use-module (guix build-system cmake)
   #:use-module (guix build-system go)
   #:use-module (guix packages)
   #:use-module (guix download)
   #:use-module (guix git-download)
-  #:use-module (guix licenses)
   #:use-module (gnu packages)
   #:use-module (gnu packages base)
   #:use-module (gnu packages boost)
@@ -100,7 +100,7 @@
 solutions, underpinned by a modular architecture focusing on confidentiality
 and resiliency.  It is designed to support pluggable implementations of
 different components.")
-    (license asl2.0)))
+    (license license:asl2.0)))
 
 (define-public hyperledger-iroha-ed25519
   (package
@@ -143,7 +143,7 @@ Originally Ed25519 consists of three modules:
 This project offers at least two different C implementations for every
 module.  Every implementation can be replaced with another one at
 link-time.  New implementations can be added as well.")
-    (license asl2.0)))
+    (license license:asl2.0)))
 
 (define-public hyperledger-iroha
   (package
@@ -207,4 +207,4 @@ execution of transactions and queries in the system
 @item Validation of business rules for transactions and queries in the system
 @item Multisignature transactions
 @end itemize\n")
-    (license asl2.0)))
+    (license license:asl2.0)))
