@@ -372,15 +372,17 @@ provided the driver also exposes the buttons.")
     (license license:gpl2+)))
 
 (define-public xsane
+  (let ((commit "87edc38e6886ad8f31c2b7b289ddf162c88099c8")
+        (revision "0"))
   (package
     (name "xsane")
-    (version "87edc38e6886ad8f31c2b7b289ddf162c88099c8")
+    (version (git-version "0.0.0" revision commit))
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
              (url "https://gitlab.com/sane-project/frontend/xsane.git")
-             (commit version)))
+             (commit commit)))
        (file-name (git-file-name name version))
        (sha256
         (base32 "0hgkpb5dfiwrhprsslahrkjfrkg8fgc8f8ssmqng1aywq3sqpd5l"))
@@ -405,7 +407,8 @@ provided the driver also exposes the buttons.")
           (add-after 'unpack 'use-sane-help-browser
             (lambda* (#:key inputs #:allow-other-keys)
               (substitute* "src/xsane.h"
-                (("netscape") (search-input-file inputs "bin/xdg-open"))))))))
+                (("netscape")
+                 (search-input-file inputs "bin/xdg-open"))))))))
     (native-inputs
      (list autoconf-2.71
            automake
@@ -429,4 +432,4 @@ as a GIMP plugin to acquire images directly from a scanner.
 
 XSane talks to scanners through the @acronym{SANE, Scanner Access Now Easy}
 back-end library, which supports almost all existing scanners.")
-    (license license:gpl2+)))
+    (license license:gpl2+))))
