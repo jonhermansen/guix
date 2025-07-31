@@ -374,57 +374,55 @@ provided the driver also exposes the buttons.")
 (define-public xsane
   (let ((commit "87edc38e6886ad8f31c2b7b289ddf162c88099c8")
         (revision "0"))
-  (package
-    (name "xsane")
-    (version (git-version "0.0.0" revision commit))
-    (source
-     (origin
-       (method git-fetch)
-       (uri (git-reference
-             (url "https://gitlab.com/sane-project/frontend/xsane.git")
-             (commit commit)))
-       (file-name (git-file-name name version))
-       (sha256
-        (base32 "0hgkpb5dfiwrhprsslahrkjfrkg8fgc8f8ssmqng1aywq3sqpd5l"))
-       (modules '((guix build utils)))
-       (snippet
-        #~(begin
-            ;; Remove ancient bundled lprng code under a non-free licence.  See
-            ;; <https://trisquel.info/en/issues/10713>, which solves the problem
-            ;; by replacing it with a newer (free) copy.  We let the build fall
-            ;; back to the system version instead, which appears to work fine.
-            (delete-file "lib/snprintf.c")
-            (substitute* "lib/Makefile.am"
-              (("snprintf\\.c ") ""))
-            (substitute* "po/POTFILES.in"
-              (("lib/snprintf\\.c") ""))))))
-    (build-system gnu-build-system)
-    (arguments
-     (list
-      #:tests? #f                       ; no test suite
-      #:phases
-      #~(modify-phases %standard-phases
-          (add-after 'unpack 'use-sane-help-browser
-            (lambda* (#:key inputs #:allow-other-keys)
-              (substitute* "src/xsane.h"
-                (("netscape")
-                 (search-input-file inputs "bin/xdg-open"))))))))
-    (native-inputs
-     (list autoconf-2.71
-           automake
-           gettext-minimal
-           pkg-config))
-    (inputs
-     (list gtk+
-           lcms
-           libjpeg-turbo
-           libtiff
-           sane-backends
-           xdg-utils))                  ;to open the manual from the Help menu
-    (home-page "https://gitlab.com/sane-project/frontend/xsane")
-    (synopsis "Featureful graphical interface for document and image scanners")
-    (description
-     "XSane is a graphical interface for controlling a scanner and acquiring
+    (package
+      (name "xsane")
+      (version (git-version "0.0.0" revision commit))
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference
+               (url "https://gitlab.com/sane-project/frontend/xsane.git")
+               (commit commit)))
+         (file-name (git-file-name name version))
+         (sha256
+          (base32 "0hgkpb5dfiwrhprsslahrkjfrkg8fgc8f8ssmqng1aywq3sqpd5l"))
+         (modules '((guix build utils)))
+         (snippet
+          ;; Remove ancient bundled lprng code under a non-free licence.  See
+          ;; <https://trisquel.info/en/issues/10713>, which solves the problem
+          ;; by replacing it with a newer (free) copy.  We let the build fall
+          ;; back to the system version instead, which appears to work fine.
+          #~(begin
+              (delete-file "lib/snprintf.c")
+              (substitute* "lib/Makefile.am"
+                (("snprintf\\.c ")
+                 ""))
+              (substitute* "po/POTFILES.in"
+                (("lib/snprintf\\.c")
+                 ""))))))
+      (build-system gnu-build-system)
+      (arguments
+       (list
+        #:tests? #f ;no test suite
+        #:phases
+        #~(modify-phases %standard-phases
+            (add-after 'unpack 'use-sane-help-browser
+              (lambda* (#:key inputs #:allow-other-keys)
+                (substitute* "src/xsane.h"
+                  (("netscape")
+                   (search-input-file inputs "bin/xdg-open"))))))))
+      (native-inputs (list autoconf-2.71 automake gettext-minimal pkg-config))
+      (inputs (list gtk+
+                    lcms
+                    libjpeg-turbo
+                    libtiff
+                    sane-backends
+                    xdg-utils)) ;to open the manual from the Help menu
+      (home-page "https://gitlab.com/sane-project/frontend/xsane")
+      (synopsis
+       "Featureful graphical interface for document and image scanners")
+      (description
+       "XSane is a graphical interface for controlling a scanner and acquiring
 images from it.  You can photocopy multi-page documents and save, fax, print,
 or e-mail your scanned images.  It is highly configurable and exposes all
 device settings, letting you fine-tune the final result.  It can also be used
@@ -432,4 +430,4 @@ as a GIMP plugin to acquire images directly from a scanner.
 
 XSane talks to scanners through the @acronym{SANE, Scanner Access Now Easy}
 back-end library, which supports almost all existing scanners.")
-    (license license:gpl2+))))
+      (license license:gpl2+))))
