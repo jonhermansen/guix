@@ -1668,7 +1668,7 @@ Library.")
     (source (origin
               (method git-fetch)
               (uri (git-reference
-                    (url "https://github.com/RadeonOpenCompute/llvm-project.git")
+                    (url "https://github.com/ROCm/llvm-project")
                     (commit (string-append "rocm-" version))))
               (file-name (git-file-name name version))
               (sha256
@@ -1684,7 +1684,12 @@ Library.")
            "-DBUILD_SHARED_LIBS:BOOL=TRUE"
            "-DLLVM_VERSION_SUFFIX="))))
     (properties `((hidden? . #t)
-                  ,@(package-properties llvm-14)))))
+                  ,@(package-properties llvm-14)))
+    (home-page "https://github.com/ROCm/llvm-project")
+    (string-append (package-synopsis llvm-14) " (AMD fork)")
+    (description
+     (string-append (package-description llvm-14) "\n\nThis AMD fork includes
+AMD-specific additions."))))
 
 
 
