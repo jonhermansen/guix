@@ -2382,7 +2382,7 @@ and the notification, WiFi, and Bluetooth LED.")
 (define-public tuxedo-keyboard
   (package
     (name "tuxedo-keyboard")
-    (version "4.14.2")
+    (version "4.14.4")
     (source
      (origin
        (method git-fetch)
@@ -2391,7 +2391,7 @@ and the notification, WiFi, and Bluetooth LED.")
              (commit (string-append "v" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0b7qivyd8r58cq84q11b2z919px5p9k5zbinm6ahj07w0lsq2j7b"))))
+        (base32 "15cbzi4pvapj57j64syh0vpg3ra2xfvmiqkw7xcqzlkv04nq6s3c"))))
     (build-system linux-module-build-system)
     (arguments
      (list #:tests? #f))                ; no test suite
