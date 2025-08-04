@@ -23,6 +23,7 @@
   #:use-module (guix packages)
   #:use-module (gnu packages python)
   #:use-module (guix download)
+  #:use-module (guix utils)
   #:use-module (guix build-system gnu))
 
 (define-public re2c
@@ -39,6 +40,10 @@
                 "07ysqgdm0h566a8lwnpdgycp93vz7zskzihsgah3bla0ycj2pp69"))))
     (build-system gnu-build-system)
     (home-page "https://re2c.org/")
+    (arguments
+     (list #:tests? (not (or (%current-target-system)
+                             ;; run_tests.py hangs
+                             (system-hurd?)))))
     (native-inputs
      (list python))             ; for the test driver
     (synopsis "Lexer generator for C/C++")
