@@ -10,6 +10,7 @@
 ;;; Copyright © 2024 James Smith <jsubuntuxp@disroot.org>
 ;;; Copyright © 2025 John Kehayias <john.kehayias@protonmail.com>
 ;;; Copyright © 2025 Maxim Cournoyer <maxim@guixotic.coop>
+;;; Copyright © 2025 Cayetano Santos <csantosb@inventati.org>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -51,10 +52,15 @@
   #:use-module (gnu packages wine)
   #:use-module (gnu packages xorg))
 
+;; Spirv and vulkan components are tightly integrated and can only be upgraded
+;; as a unit. If you want to upgrade SPIRV, bump this version number and
+;; update hashes below.
+(define %spirv-vulkan-version "1.4.313.0")
+
 (define-public spirv-headers
   (package
     (name "spirv-headers")
-    (version "1.4.313.0")
+    (version %spirv-vulkan-version)
     (source
      (origin
        (method git-fetch)
@@ -86,7 +92,7 @@ and for the GLSL.std.450 extended instruction set.
 (define-public spirv-tools
   (package
     (name "spirv-tools")
-    (version "1.4.313.0")
+    (version %spirv-vulkan-version)
     (source
      (origin
       (method git-fetch)
@@ -118,7 +124,7 @@ parser,disassembler, validator, and optimizer for SPIR-V.")
 (define-public spirv-cross
   (package
     (name "spirv-cross")
-    (version "1.4.313.0")
+    (version %spirv-vulkan-version)
     (source
      (origin
        (method git-fetch)
@@ -213,7 +219,7 @@ translation between LLVM IR and SPIR-V.")
 (define-public glslang
   (package
     (name "glslang")
-    (version "1.4.313.0")
+    (version %spirv-vulkan-version)
     (source
      (origin
        (method git-fetch)
@@ -318,7 +324,7 @@ Enhanced Subpixel Morphological Anti-Aliasing
 (define-public vulkan-headers/no-loader
   (package
     (name "vulkan-headers")
-    (version "1.4.313.0")
+    (version %spirv-vulkan-version)
     (source
      (origin
        (method git-fetch)
@@ -362,7 +368,7 @@ Enhanced Subpixel Morphological Anti-Aliasing
 (define-public vulkan-loader
   (package
     (name "vulkan-loader")
-    (version "1.4.313.0")
+    (version %spirv-vulkan-version)
     (source
      (origin
        (method git-fetch)
@@ -443,7 +449,7 @@ and the ICD.")
 (define-public vulkan-tools
   (package
     (name "vulkan-tools")
-    (version "1.4.313.0")
+    (version %spirv-vulkan-version)
     (source
      (origin
        (method git-fetch)
@@ -596,7 +602,7 @@ shader compilation.")
 (define-public vulkan-validationlayers
   (package
     (name "vulkan-validationlayers")
-    (version "1.4.313.0")
+    (version %spirv-vulkan-version)
     (source (origin
               (method git-fetch)
               (uri (git-reference
@@ -728,7 +734,7 @@ storage.")
 (define-public vulkan-utility-libraries
   (package
     (name "vulkan-utility-libraries")
-    (version "1.4.313")
+    (version %spirv-vulkan-version)
     (source
      (origin
        (method git-fetch)
