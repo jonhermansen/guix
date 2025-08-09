@@ -196,7 +196,8 @@ background with abstract shapes.  Inspired by solarized-sddm-theme.")
       (license license:gpl3+))))
 
 (define-public dexy-color-sddm-theme
-  (let ((commit "7929384dbb9305e6da53a8942bca3d75593fd99f")
+  ;; Latest commit as of 2025-08-06
+  (let ((commit "81c7796528c4e6f19186cbf3eef806bbffcf9e9e")
         (revision "0"))
     (package
       (name "dexy-color-sddm-theme")
@@ -209,7 +210,7 @@ background with abstract shapes.  Inspired by solarized-sddm-theme.")
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "1dcp3pvs6x63740sz852yr19fjrdnh81dbrq7rssgm6ssi1rqjig"))))
+                  "1zba6gxjr8mzxlqyvcj6b4nap5zszy2sfnvhb9pnhd0i0qy6p3xp"))))
       (build-system copy-build-system)
       (arguments
        `(#:install-plan '(("Dexy-Color-SDDM"
