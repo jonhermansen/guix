@@ -4751,7 +4751,7 @@ network.")
 (define-public ngtcp2
   (package
     (name "ngtcp2")
-    (version "1.13.0")
+    (version "1.14.0")
     (source
      (origin
        (method url-fetch)
@@ -4759,7 +4759,7 @@ network.")
                            "releases/download/v" version "/"
                            "ngtcp2-" version ".tar.gz"))
        (sha256
-        (base32 "1sik0rlpar1dk46ahssv59ik1w360v97hydzari77m8khfjscxd1"))))
+        (base32 "04297mlpb6v016b4c3s95xvmwgkmjbcfsdzlz027mbrfy5rj89r5"))))
     (build-system gnu-build-system)
     (arguments
      (list
