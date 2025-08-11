@@ -80,7 +80,10 @@
     (CMAKE_SYSTEM_PROCESSOR . ,(cmake-system-processor-for-target target))
     (CMAKE_C_COMPILER . ,(cc-for-target target))
     (CMAKE_CXX_COMPILER . ,(cxx-for-target target))
-    (PKG_CONFIG_EXECUTABLE . ,(pkg-config-for-target target))))
+    (PKG_CONFIG_EXECUTABLE . ,(pkg-config-for-target target))
+    ;; (CMAKE_C_COMPILER_TARGET . ,target)
+    ;; (CMAKE_CXX_COMPILER_TARGET . ,target)
+    ))
 
 (define (make-cmake-toolchain target)
   (computed-file (string-append target "-toolchain.cmake")
