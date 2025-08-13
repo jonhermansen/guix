@@ -1301,6 +1301,31 @@ utilities to ease adding new glyphs to the font.")
     (properties '((upstream-name . "unifont")))
     (license license:gpl2+)))
 
+(define-public font-last-resort
+  (package
+    (name "font-last-resort")
+    (version "16.000")
+    (source
+     (origin
+       (method url-fetch)
+       ;; PGTK Emacs does not seem to render the high-efficiency TTF.  Prefer
+       ;; the larger but more compatible standard TTF.
+       (uri (string-append "https://github.com/unicode-org/last-resort-font"
+                           "/releases/download/" version
+                           "/LastResort-Regular.ttf"))
+       (sha256
+        (base32 "0rlisa9hzm7kfy3b8w2460mkiwrh2hlyp223bafkqzpkxkfsbcpp"))))
+    (build-system font-build-system)
+    (home-page "https://github.com/unicode-org/last-resort-font")
+    (synopsis "Fallback font for Unicode code points")
+    (description
+     "Last Resort is a special-purpose font intended as a user-friendly
+alternative to tofu symbols.  It includes glyphs designed to allow users to
+recognize which Unicode block a character belongs to so they can identify what
+type of font to install to properly display text.  Undefined code points and
+noncharacters are also represented.")
+    (license license:silofl1.1)))
+
 (define-public font-google-noto
   (package
     (name "font-google-noto")
