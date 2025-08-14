@@ -519,7 +519,7 @@ in C99.")
          #:configure-flags `("-Dconfigdir=etc/xdg/qman")))
       (inputs (list python-cogapp cmake-minimal ncurses zlib cunit))
       (native-inputs (list pkg-config))
-      (synopsis "Modern man page viewer for our terminals")
+      (synopsis "Modern man page viewer for terminals")
       (description
        "A modern, full-featured manual page viewer featuring hyperlinks,
 web browser like navigation, a table of contents for each page,
