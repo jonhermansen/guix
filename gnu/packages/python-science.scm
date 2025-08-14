@@ -35,6 +35,7 @@
 ;;; Copyright © 2025 Nicolas Graves <ngraves@ngraves.fr>
 ;;; Copyright © 2025 Mark Walker <mark.damon.walker@gmail.com>
 ;;; Copyright © 2025 Nguyễn Gia Phong <mcsinyx@disroot.org>
+;;; Copyright © 2025 Jake Forster <jakecameron.forster@gmail.com>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -82,6 +83,7 @@
   #:use-module (gnu packages python)
   #:use-module (gnu packages python-build)
   #:use-module (gnu packages python-check)
+  #:use-module (gnu packages python-compression)
   #:use-module (gnu packages python-crypto)
   #:use-module (gnu packages python-graphics)
   #:use-module (gnu packages python-web)
@@ -4357,6 +4359,97 @@ docs dependency in support of other libraries.")
 units.  It defines the @code{unyt.array.unyt_array} and
 @code{unyt.array.unyt_quantity} classes (subclasses of NumPy’s ndarray class)
 for handling arrays and scalars with units,respectively")
+    (license license:bsd-3)))
+
+(define-public python-uproot
+  (package
+    (name "python-uproot")
+    (version "5.6.4")
+    (source
+     (origin
+       (method git-fetch)
+       (uri (git-reference
+              (url "https://github.com/scikit-hep/uproot5")
+              (commit (string-append "v" version))))
+       (file-name (git-file-name name version))
+       (sha256
+        (base32 "0a77hykvz6dylz7ls9ir9szr8jg0yrlbi65nx5lxwrbbsxmawpfq"))))
+    (build-system pyproject-build-system)
+    (arguments
+     (list
+      #:phases
+      #~(modify-phases %standard-phases
+          (add-after 'unpack 'set-version
+            (lambda _
+              (substitute* "pyproject.toml"
+                (("\\[project\\]")
+                 (string-append "[project]" "\n" "version = \""
+                                #$version "\""))
+                (("\"version\"") ""))))
+          ;; There is no easy way to skip tests that require the network, so
+          ;; just run a handful of tests.
+          (replace 'check
+            (lambda* (#:key tests? #:allow-other-keys)
+              (when tests?
+                ;; The tests cannot use the Python package
+                ;; python-scikit-hep-testdata (skhep_testdata) to download
+                ;; files over the network, so do not import it.
+                (substitute* "tests/test_0008_start_interpretation.py"
+                  (("import skhep_testdata") ""))
+                (substitute*
+                    "tests/test_0017_multi_basket_multi_branch_fetch.py"
+                  (("import skhep_testdata") ""))
+                (substitute* "tests/test_0029_more_string_types.py"
+                  (("import skhep_testdata") ""))
+                (substitute* "tests/test_0692_fsspec_reading.py"
+                  (("import skhep_testdata") ""))
+                (substitute*
+                    "tests/test_1395_rntuple_writing_lists_and_structs.py"
+                  (("import skhep_testdata") ""))
+                (substitute* "tests/test_1406_improved_rntuple_methods.py"
+                  (("import skhep_testdata") ""))
+
+                (with-directory-excursion "tests"
+                  (invoke
+                   "pytest"
+                   ;; conftest.py is not required and it imports modules we do
+                   ;; not use.
+                   "--noconftest"
+                   "test_0001_source_class.py::test_file"
+                   "test_0007_single_chunk_interface.py::test_file"
+                   (string-append "test_0008_start_interpretation.py::"
+                                  "test_classname_encoding")
+                   (string-append "test_0017_multi_basket_multi_branch_fetch.py"
+                                  "::test_stitching_arrays")
+                   "test_0029_more_string_types.py::test_parse_typename"
+                   "test_0351_write_TList.py"
+                   "test_0352_write_THashList.py"
+                   "test_0439_check_awkward_before_numpy.py"
+                   "test_0692_fsspec_reading.py::test_default_source"
+                   "test_0976_path_object_split.py"
+                   "test_1198_coalesce.py"
+                   "test_1264_write_NumPy_array_of_strings.py"
+                   "test_1318_dont_compare_big_endian_in_awkward.py"
+                   "test_1395_rntuple_writing_lists_and_structs.py"
+                   (string-append "test_1406_improved_rntuple_methods.py::"
+                                  "test_getitem")))))))))
+    (native-inputs
+     (list python-hatch-vcs
+           python-hatchling
+           python-pytest
+           python-pytest-timeout))
+    (propagated-inputs
+     (list python-awkward
+           python-cramjam
+           python-fsspec
+           python-numpy
+           python-packaging
+           python-xxhash))
+    (home-page "https://uproot.readthedocs.io")
+    (synopsis "ROOT I/O in Python using NumPy")
+    (description
+     "Uproot is a Python library for reading and writing ROOT files.  It uses
+NumPy and does not depend on C++ ROOT.")
     (license license:bsd-3)))
 
 (define-public python-upsetplot
