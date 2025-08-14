@@ -3,6 +3,7 @@
 ;;; Copyright © 2022 ( <paren@disroot.org>
 ;;; Copyright © 2023 conses <contact@conses.eu>
 ;;; Copyright © 2023 Janneke Nieuwenhuizen <janneke@gnu.org>
+;;; Copyright @ 2025 firefly707 <firejet707@gmail.com>
 ;;;
 ;;; This file is part of GNU Guix.
 ;;;
@@ -25,7 +26,7 @@
   #:use-module (gnu services configuration)
   #:use-module (gnu services xorg)
   #:autoload   (gnu packages glib)    (dbus)
-  #:autoload   (gnu packages xdisorg) (redshift unclutter)
+  #:autoload   (gnu packages xdisorg) (redshift unclutter xbindkeys)
   #:autoload   (gnu packages xorg) (setxkbmap xmodmap)
   #:use-module (guix records)
   #:use-module (guix gexp)
@@ -42,6 +43,9 @@
 
             home-unclutter-configuration
             home-unclutter-service-type
+
+            home-xbindkeys-configuration
+            home-xbindkeys-service-type
 
             home-xmodmap-configuration
             home-xmodmap-service-type
@@ -382,6 +386,60 @@ according to time of day.")))
    (description "Run the @code{unclutter} daemon, which, on systems using the
 Xorg graphical display server, automatically hides the cursor after a
 user-defined timeout has expired.")))
+
+
+;;;
+;;; Xbindkeys.
+;;;
+
+(define-record-type* <home-xbindkeys-configuration>
+  home-xbindkeys-configuration make-home-xbindkeys-configuration
+  home-xbindkeys-configuration?
+  (xbindkeys home-xbindkeys-xbindkeys
+             (file-like xbindkeys)
+             (documentation "The @code{xbindkeys} package to use."))
+  (rc home-xbindkeys-bindings
+      ;; note: use a file here because the file is guile, and it is difficult
+      ;; to recreate code from an object
+      (file-like)
+      (documentation "The rc file to use as configuration.")))
+
+(define (home-xbindkeys-shepherd-service config)
+  (match-record config <home-xbindkeys-configuration>
+                (xbindkeys rc)
+    (list
+     (shepherd-service
+       (provision '(xbindkeys))
+       (requirement '(x11-display))
+       (modules '((shepherd support)))
+       (start #~(make-forkexec-constructor
+                 (list
+                  #$(file-append
+                     xbindkeys
+                     "/bin/xbindkeys")
+                  "--verbose"
+                  "--nodaemon"
+                  ;; using short-form due to mismatch between help message
+                  ;; and argument the program accepts.
+                  ;; see: https://savannah.nongnu.org/bugs/index.php?67431
+                  "-fg"
+                  #$rc)
+                 #:log-file
+                 (string-append %user-log-dir "/xbindkeys.log")))
+       (stop #~(make-kill-destructor))))))
+
+(define home-xbindkeys-service-type
+  (service-type
+    (name 'home-xbindkeys)
+    (extensions
+     (list
+      (service-extension home-shepherd-service-type
+                         home-xbindkeys-shepherd-service)
+      (service-extension home-x11-service-type
+                         (const #t))))
+    (description "Run xbindkeys daemon, a program which, on systems using the
+Xorg graphical display server, maps keybinds and mouse actions on an x display
+to running shell scripts.")))
 
 
 ;;;
