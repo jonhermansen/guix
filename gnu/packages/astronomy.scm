@@ -761,10 +761,8 @@ analysis.")
        (sha256
         (base32 "083ppsa6ifc52m0s4ww4l9cajnh2f0y3s5bxaq31drihhrd2c355"))))
     (build-system gnu-build-system)
-    (inputs
-     ;; perl is necessary for the tests.
-     (list cfitsio wcslib fftw fftwf perl))
-    (native-inputs (list automake autoconf libtool pkg-config))
+    (inputs (list cfitsio wcslib fftw fftwf))
+    (native-inputs (list automake autoconf libtool pkg-config perl))
     (home-page "https://www.eso.org/sci/software/cpl/")
     (synopsis "The Common Pipeline Library")
     (description
