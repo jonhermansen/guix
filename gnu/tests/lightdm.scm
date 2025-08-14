@@ -21,7 +21,7 @@
   #:use-module (gnu bootloader grub)
   #:use-module (gnu packages)
   #:use-module (gnu packages ocr)
-  #:use-module (gnu packages ratpoison)
+  #:use-module (gnu packages wm)
   #:use-module (gnu packages vnc)
   #:use-module (gnu packages xorg)
   #:use-module (gnu services)

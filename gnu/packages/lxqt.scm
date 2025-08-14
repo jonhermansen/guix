@@ -57,7 +57,7 @@
   #:use-module (gnu packages perl)
   #:use-module (gnu packages lxde)
   #:use-module (gnu packages maths)
-  #:use-module (gnu packages openbox)
+  #:use-module (gnu packages wm)
   #:use-module (gnu packages pcre)
   #:use-module (gnu packages photo)
   #:use-module (gnu packages pkg-config)

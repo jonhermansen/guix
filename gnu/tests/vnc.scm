@@ -24,7 +24,7 @@
   #:use-module (gnu packages ocr)
   #:use-module (gnu packages glib)
   #:use-module (gnu packages gnome)
-  #:use-module (gnu packages ratpoison)
+  #:use-module (gnu packages wm)
   #:use-module (gnu packages vnc)
   #:use-module (gnu packages xorg)
   #:use-module (gnu services)
