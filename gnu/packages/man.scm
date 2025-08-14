@@ -502,16 +502,16 @@ in C99.")
 (define-public qman
   (package
     (name "qman")
-    (version "1.4.2")
+    (version "1.5")
     (source
      (origin
        (method git-fetch)
        (uri (git-reference
              (url "https://github.com/plp13/qman")
-             (commit "0d8690707ae20710f5819ae4bfc11db30aa2d37f")))
+             (commit "2b0ff430c5df51ead36f7df6bae3171800364add")))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0d2gk6xcix14ywkq4s2na5fxlpp75q1r1np2v6c2dngmz7lq9l9h"))))
+        (base32 "1cf7bdma4bws9wl6ml6gcjyfz39caf8fpjsp7rmfliyjfn9m2356"))))
     (build-system meson-build-system)
     (arguments
      `(#:out-of-source? #t
