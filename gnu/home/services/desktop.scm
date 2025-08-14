@@ -396,7 +396,8 @@ user-defined timeout has expired.")))
   home-xbindkeys-configuration make-home-xbindkeys-configuration
   home-xbindkeys-configuration?
   (xbindkeys home-xbindkeys-xbindkeys
-             (file-like xbindkeys)
+             (default xbindkeys)
+             (file-like)
              (documentation "The @code{xbindkeys} package to use."))
   (rc home-xbindkeys-bindings
       ;; note: use a file here because the file is guile, and it is difficult
